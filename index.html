@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiosco de Autoservicio - Pedidos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>🍔 Kiosco de Autoservicio</h1>
+      <p>Personaliza tu pedido en pocos pasos</p>
+    </header>
+
+    <main class="kiosk-container">
+      <!-- SECCIÓN PRINCIPAL: Menú de Productos y Adicionales -->
+      <section class="menu-section">
+        <h2>1. Combos y Platos Principales</h2>
+        <div id="products-grid" class="products-grid"></div>
+
+        <h2 class="section-title">2. Adicionales y Porciones Extras</h2>
+        <div id="extras-grid" class="products-grid extras-grid"></div>
+      </section>
+
+      <!-- PANEL LATERAL: Identificación, Modo de Entrega y Carrito -->
+      <aside class="order-section">
+        <h2>Detalles del Pedido</h2>
+
+        <!-- Código Único del Pedido (Solo lectura / Generado por el sistema) -->
+        <div class="user-id-box">
+          <span class="label-title">Tu Número de Pedido:</span>
+          <div class="code-badge" id="customer-code-display">CLI-000</div>
+          <small class="code-subtitle"
+            >Asignado automáticamente por el kiosco</small
+          >
+        </div>
+
+        <!-- Opción: Para llevar o comer en restaurante -->
+        <div class="order-type-box">
+          <label><b>¿Dónde vas a comer?</b></label>
+          <div class="type-options">
+            <button
+              type="button"
+              class="btn-type active"
+              id="btn-dine-in"
+              onclick="setOrderType('Restaurante')"
+            >
+              🍽️ En Restaurante
+            </button>
+            <button
+              type="button"
+              class="btn-type"
+              id="btn-takeout"
+              onclick="setOrderType('Para Llevar')"
+            >
+              🛍️ Para Llevar
+            </button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Carrito de Compras -->
+        <h3>Resumen del Carrito</h3>
+        <div id="cart-list" class="cart-list">
+          <p class="empty-msg">Tu carrito está vacío</p>
+        </div>
+
+        <!-- Totales y Botón de Pago -->
+        <div class="summary">
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="subtotal-val">$0</span>
+          </div>
+          <div class="summary-row">
+            <span>IVA (19%):</span>
+            <span id="tax-val">$0</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total:</span>
+            <span id="total-val">$0</span>
+          </div>
+          <button
+            id="checkout-btn"
+            class="btn-checkout"
+            onclick="processOrder()"
+          >
+            Confirmar y Generar Factura
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- MODAL / FACTURA PARA MOSTRAR AL ENTREGADOR -->
+    <div id="invoice-modal" class="modal-overlay">
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <h2>🧾 FACTURA DE COMPRA</h2>
+          <p class="ticket-restaurant">Kiosco Resto MUY</p>
+          <div class="ticket-code-box">
+            <span>TURNO / CÓDIGO</span>
+            <h1 id="ticket-code">CLI-000</h1>
+          </div>
+          <span class="ticket-badge" id="ticket-type">En Restaurante</span>
+        </div>
+
+        <hr class="ticket-divider" />
+
+        <div class="ticket-body">
+          <h3>Detalle de la Orden:</h3>
+          <div id="ticket-items" class="ticket-items-list"></div>
+        </div>
+
+        <hr class="ticket-divider" />
+
+        <div class="ticket-totals">
+          <div class="t-row">
+            <span>Subtotal:</span><span id="t-subtotal">$0</span>
+          </div>
+          <div class="t-row">
+            <span>IVA (19%):</span><span id="t-tax">$0</span>
+          </div>
+          <div class="t-row t-total">
+            <span>TOTAL PAGADO:</span><span id="t-total">$0</span>
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <p>
+            📲 <b>Muestra esta pantalla al personal para retirar tu pedido.</b>
+          </p>
+          <button onclick="closeInvoice()" class="btn-close-ticket">
+            Aceptar y Finalizar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

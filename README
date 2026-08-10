@@ -1,0 +1,74 @@
+# 🍔 Kiosco de Autoservicio - Calidad y Métricas de Software
+
+Proyecto práctico desarrollado para la asignatura **Calidad y Métricas de Software** (8.º Módulo). Se trata de una aplicación web interactiva que simula un Kiosco de Autoservicio de comida rápida (estilo McDonald's o Restaurante MUY), estructurada para demostrar el cumplimiento de lineamientos de calidad de software, análisis estático (**SAST**) y buenas prácticas evaluadas por herramientas como **SonarQube** y **Coverity**.
+
+---
+
+## 🎯 Objetivos del Proyecto
+
+- **Mapeo de Estándares:** Aplicación de subcaracterísticas de la norma **ISO/IEC 25010** (Mantenibilidad, Fiabilidad y Seguridad).
+- **Análisis Estático:** Diseño de código limpio orientado a superar auditorías de **SonarQube** (baja complejidad ciclomática, ausencia de valores quemados/magic numbers).
+- **Programación Defensiva:** Implementación de controles contra punteros nulos (_Null Pointer Dereference_) y validación de inmutabilidad de datos en pantalla (enfoque **Coverity** para software crítico).
+
+---
+
+## 🚀 Características del Sistema
+
+- 🆔 **Asignación Inmutable de Turno:** Generación automática e inalterable del código único de cliente (`CLI-XXX`).
+- 🍽️ **Selección de Modalidad:** Alternación rápida entre _En Restaurante_ o _Para Llevar_.
+- 🍟 **Catálogo Modular:** Separación limpia entre Combos Principales y Adicionales/Porciones extra.
+- 🧾 **Factura / Ticket Digital:** Generación de un modal visual de confirmación con el resumen de la compra para mostrar al personal de entrega.
+
+---
+
+## 🛡️ Criterios de Calidad Implementados en Código
+
+### 1. Control de Punteros Nulos (Enfoque Coverity)
+
+En las funciones de renderizado (`renderMenu`, `renderExtras`, `renderCart`), se incluyen comprobaciones defensivas antes de manipular el DOM:
+
+```javascript
+if (!grid) return; // Evita el colapso de la aplicación si el contenedor HTML no existe
+
+
+
+
+2. Eliminación de "Magic Numbers" y Constantes Reutilizables (Enfoque SonarQube)
+El porcentaje de impuestos y las tarifas no están quemadas en la lógica de cálculo
+
+JavaScript
+const TAX_RATE = 0.19; // Mantenibilidad centralizada
+
+
+
+Baja Complejidad Ciclomática
+Las funciones se diseñaron bajo el principio de Responsabilidad Única (SRP), facilitando la mantenibilidad, legibilidad y reduciendo la probabilidad de defectos ocultos.
+
+
+
+📁 Estructura del Proyecto
+
+kiosco-autoservicio/
+│-- index.html               # Estructura del Kiosco y Modal de Factura
+│-- style.css                # Estilos visuales (Layout táctil, Badges y Ticket)
+│-- app.js                   # Lógica de negocio y validaciones defensivas
+│-- sonar-project.properties # Archivo de configuración para SonarQube Scanner
+└── README.md                # Documentación del proyecto
+
+
+
+
+💻 ¿Cómo ejecutarlo localmente?
+
+- Clona o descarga este repositorio.
+
+- Abre el archivo index.html en cualquier navegador web moderno (Chrome, Edge, Firefox).
+
+Nota: Se requiere conexión a internet para la carga de imágenes de productos vía CDN Unsplash.
+
+Autor: Karen Ocampo
+
+Programa: Ingeniería de Software
+
+Curso: Calidad y Métricas de Software (Corte 2)
+```

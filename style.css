@@ -1,0 +1,384 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+.header {
+  background-color: #d90429;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.kiosk-container {
+  display: flex;
+  max-width: 1250px;
+  margin: 20px auto;
+  gap: 20px;
+  padding: 0 15px;
+}
+
+.menu-section {
+  flex: 2;
+}
+
+.section-title {
+  margin-top: 30px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-extra {
+  border: 2px dashed #ffb703;
+  background-color: #fffdf5;
+}
+
+.product-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.img-small {
+  height: 90px;
+}
+
+.card h3 {
+  font-size: 1rem;
+  color: #2b2d42;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #d90429;
+  margin: 6px 0;
+}
+
+.btn-add {
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-add:hover {
+  background-color: #d90429;
+}
+
+.btn-extra {
+  background-color: #fb8500;
+}
+
+.btn-extra:hover {
+  background-color: #d90429;
+}
+
+/* SIDEBAR / PANEL DERECHO */
+.order-section {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+}
+
+/* Badge de Código Único (Lectura Fija) */
+.user-id-box {
+  margin-top: 10px;
+  background: #edf2f4;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #d8e2dc;
+}
+
+.label-title {
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: bold;
+}
+
+.code-badge {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #d90429;
+  letter-spacing: 2px;
+  margin: 4px 0;
+}
+
+.code-subtitle {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* Tipo de pedido */
+.order-type-box {
+  margin-top: 15px;
+}
+
+.type-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-type {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn-type.active {
+  border-color: #d90429;
+  background-color: #ffe5e8;
+  color: #d90429;
+}
+
+.divider {
+  margin: 15px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.cart-list {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.empty-msg {
+  color: #888;
+  text-align: center;
+  margin: 15px 0;
+  font-style: italic;
+}
+
+.summary {
+  margin-top: 15px;
+  border-top: 2px dashed #ddd;
+  padding-top: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.total-row {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #d90429;
+  margin-top: 8px;
+}
+
+.btn-checkout {
+  width: 100%;
+  background-color: #38b000;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.btn-checkout:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* ESTILOS DE LA FACTURA / MODAL TICKET */
+.modal-overlay {
+  display: none; /* Se activa dinámicamente con JS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.ticket-card {
+  background: white;
+  width: 90%;
+  max-width: 380px;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  border-top: 6px solid #d90429;
+}
+
+.ticket-header h2 {
+  font-size: 1.2rem;
+  color: #2b2d42;
+}
+
+.ticket-restaurant {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.ticket-code-box {
+  background: #fff3f3;
+  border: 2px dashed #d90429;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 12px 0;
+}
+
+.ticket-code-box span {
+  font-size: 0.75rem;
+  color: #888;
+  font-weight: bold;
+}
+
+.ticket-code-box h1 {
+  font-size: 2.2rem;
+  color: #d90429;
+  margin-top: -2px;
+}
+
+.ticket-badge {
+  background: #2b2d42;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.ticket-divider {
+  border: 0;
+  border-top: 1px dashed #ccc;
+  margin: 15px 0;
+}
+
+.ticket-body {
+  text-align: left;
+}
+
+.ticket-body h3 {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.ticket-items-list {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  color: #333;
+}
+
+.ticket-totals {
+  text-align: left;
+}
+
+.t-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.t-total {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #d90429;
+  margin-top: 6px;
+}
+
+.ticket-footer {
+  margin-top: 18px;
+}
+
+.ticket-footer p {
+  font-size: 0.8rem;
+  color: #2b2d42;
+  margin-bottom: 12px;
+  background: #eef9ff;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.btn-close-ticket {
+  width: 100%;
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-close-ticket:hover {
+  background-color: #d90429;
+}
